@@ -3,7 +3,7 @@
 
 # I recommend "pacman" for managing add-on packages. It will
 # install packages, if needed, and then load the packages.
-install.packages("pacman")
+if (!requireNamespace("pacman", quietly = TRUE)) install.packages("pacman")  # install only once
 
 # Then load the package by using either of the following:
 require(pacman)  # Gives a confirmation message.

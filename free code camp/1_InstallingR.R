@@ -1,5 +1,5 @@
 ##################R programming
-"Iris is one of the famus in-built data set provided by R to practice R
+"Iris is one of the famous built-in data set provided by R to practice R
 To make it available to access, use the following command
 "
 library(datasets)  # Load built-in data sets
@@ -16,7 +16,7 @@ plot(iris)         # Scatter plot matrix for iris data
 detach("package:datasets", unload = TRUE)  # For base
 
 # Clear plots
-dev.off()  # But only if there IS a plot
+if (!is.null(dev.list())) dev.off()  # Only if there IS a plot (plain dev.off() errors when there is none)
 
 # Clear console
 

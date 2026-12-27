@@ -12,7 +12,7 @@ head(mtcars)
 
 # BAR CHARTS ###############################################
 
-barplot(mtcars$cyl)             # Doesn't work
+barplot(mtcars$cyl)             # Draws one bar per car (32 bars), not a count per group
 
 # Need a table with frequencies for each category
 cylinders <- table(mtcars$cyl)  # Create table
@@ -28,7 +28,7 @@ rm(list = ls())
 detach("package:datasets", unload = TRUE)  # For base
 
 # Clear plots
-dev.off()  # But only if there IS a plot
+if (!is.null(dev.list())) dev.off()  # Only if there IS a plot (plain dev.off() errors when there is none)
 
 # Clear console
 cat("\014")  # ctrl+L

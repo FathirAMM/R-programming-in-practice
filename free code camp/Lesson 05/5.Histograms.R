@@ -53,7 +53,7 @@ par(mfrow=c(1, 1))
 detach("package:datasets", unload = TRUE)  # For base
 
 # Clear plots
-dev.off()  # But only if there IS a plot
+if (!is.null(dev.list())) dev.off()  # Only if there IS a plot (plain dev.off() errors when there is none)
 
 # Clear console
 cat("\014")  # ctrl+L
